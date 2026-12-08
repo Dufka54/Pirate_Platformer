@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://h7fvdevt3qsk"]
+
+[ext_resource type="Script" uid="uid://lqwsbte761bo" path="res://Scripts/Objects/coin.gd" id="1_dekog"]
+[ext_resource type="Texture2D" uid="uid://ch71vijmcjo7i" path="res://Treasure Hunters/Pirate Treasure/Sprites/Gold Coin/01.png" id="1_wsnjr"]
+[ext_resource type="Texture2D" uid="uid://nnkw57ccvch3" path="res://Treasure Hunters/Pirate Treasure/Sprites/Gold Coin/02.png" id="3_nry2e"]
+[ext_resource type="Texture2D" uid="uid://dtaw6qqwwffh" path="res://Treasure Hunters/Pirate Treasure/Sprites/Gold Coin/03.png" id="4_nc6vq"]
+[ext_resource type="Texture2D" uid="uid://c80dc0dv37mec" path="res://Treasure Hunters/Pirate Treasure/Sprites/Gold Coin/04.png" id="5_361bg"]
+[ext_resource type="Texture2D" uid="uid://cipkm84g5esxa" path="res://Treasure Hunters/Pirate Treasure/Sprites/Coin Effect/01.png" id="6_kauvv"]
+[ext_resource type="Texture2D" uid="uid://bk1r1cqlgfibw" path="res://Treasure Hunters/Pirate Treasure/Sprites/Coin Effect/02.png" id="7_hovet"]
+[ext_resource type="Texture2D" uid="uid://dov23nrt1frq5" path="res://Treasure Hunters/Pirate Treasure/Sprites/Coin Effect/03.png" id="8_u2byn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1uvbc"]
+radius = 5.6565704
+
+[sub_resource type="Animation" id="Animation_c5q11"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_wsnjr")]
+}
+
+[sub_resource type="Animation" id="Animation_wn6ph"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_wsnjr"), ExtResource("3_nry2e"), ExtResource("4_nc6vq"), ExtResource("5_361bg")]
+}
+
+[sub_resource type="Animation" id="Animation_sgyyb"]
+resource_name = "vanish"
+length = 0.43333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_wsnjr"), ExtResource("6_kauvv"), ExtResource("7_hovet"), ExtResource("8_u2byn")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oy567"]
+_data = {
+&"RESET": SubResource("Animation_c5q11"),
+&"idle": SubResource("Animation_wn6ph"),
+&"vanish": SubResource("Animation_sgyyb")
+}
+
+[node name="Coin" type="Node2D" unique_id=2020761013]
+script = ExtResource("1_dekog")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1828423013]
+texture = ExtResource("1_wsnjr")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1025526620]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=234075120]
+position = Vector2(0.66438293, 0.55936813)
+shape = SubResource("CircleShape2D_1uvbc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870831387]
+libraries/ = SubResource("AnimationLibrary_oy567")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

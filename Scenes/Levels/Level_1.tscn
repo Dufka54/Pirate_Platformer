@@ -1,0 +1,313 @@
+[gd_scene format=4 uid="uid://b1bjcowl1hpij"]
+
+[ext_resource type="Script" uid="uid://b1515g47owhpc" path="res://Scripts/Managers/runTimeLevel.gd" id="1_ngxpw"]
+[ext_resource type="Script" uid="uid://bxadfn3yyr528" path="res://Scripts/Managers/ui_manager.gd" id="2_trw0a"]
+[ext_resource type="Texture2D" uid="uid://ch71vijmcjo7i" path="res://Treasure Hunters/Pirate Treasure/Sprites/Gold Coin/01.png" id="3_tjcye"]
+[ext_resource type="Texture2D" uid="uid://cabkvb3hvn10y" path="res://Treasure Hunters/Palm Tree Island/Sprites/Background/Additional Sky.png" id="4_557vl"]
+[ext_resource type="Texture2D" uid="uid://bhkd18oafu6bl" path="res://Treasure Hunters/Palm Tree Island/Sprites/Background/Additional Water.png" id="5_tjj3e"]
+[ext_resource type="TileSet" uid="uid://d0wtyxp2y6j3s" path="res://Treasure Hunters/Palm Tree Island/Sprites/Terrain/tile_mapset.tres" id="6_qxyq8"]
+[ext_resource type="PackedScene" uid="uid://c312lkksjo313" path="res://Scenes/Character/Player.tscn" id="7_q6jrw"]
+[ext_resource type="PackedScene" uid="uid://bgwd4vyqu0g6a" path="res://Scenes/Objects/Platform.tscn" id="8_x6ugg"]
+[ext_resource type="PackedScene" uid="uid://bnl0iaddiwmn5" path="res://Scenes/Objects/falling_spikes.tscn" id="9_i6xvf"]
+[ext_resource type="Texture2D" uid="uid://5tfr02hnvrrk" path="res://Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Bottom and Grass (32x32).png" id="10_6vjt7"]
+[ext_resource type="Texture2D" uid="uid://nx7t8kb5lqrg" path="res://Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Tree Top 01.png" id="11_uigiy"]
+[ext_resource type="Texture2D" uid="uid://wax1704hw3xs" path="res://Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Tree Top 02.png" id="12_trgpn"]
+[ext_resource type="Texture2D" uid="uid://cixl54jkxr1cc" path="res://Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Tree Top 03.png" id="13_2dy8h"]
+[ext_resource type="PackedScene" uid="uid://0ka6dtbg4urs" path="res://Scenes/Objects/check_point.tscn" id="14_es41r"]
+
+[sub_resource type="Animation" id="Animation_jcebb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1293, 403)]
+}
+
+[sub_resource type="Animation" id="Animation_8h4de"]
+resource_name = "y_move"
+length = 0.7
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1275, 378), Vector2(1335, 378), Vector2(1391, 378), Vector2(1410, 354), Vector2(1443, 352)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jcebb"]
+_data = {
+&"RESET": SubResource("Animation_jcebb"),
+&"y_move": SubResource("Animation_8h4de")
+}
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f3nwb"]
+texture = ExtResource("10_6vjt7")
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+0:0/size_in_atlas = Vector2i(2, 4)
+0:0/0 = 0
+2:0/size_in_atlas = Vector2i(4, 2)
+2:0/0 = 0
+0:4/size_in_atlas = Vector2i(2, 2)
+0:4/0 = 0
+2:2/size_in_atlas = Vector2i(4, 2)
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_57lp3"]
+sources/0 = SubResource("TileSetAtlasSource_f3nwb")
+
+[node name="Level1" type="Node2D" unique_id=2043848896]
+script = ExtResource("1_ngxpw")
+
+[node name="UIManager" type="CanvasLayer" parent="." unique_id=560816475]
+process_mode = 3
+script = ExtResource("2_trw0a")
+
+[node name="TextureRect" type="TextureRect" parent="UIManager" unique_id=551194504]
+offset_right = 24.0
+offset_bottom = 24.0
+texture = ExtResource("3_tjcye")
+
+[node name="CoinDisplay" type="Label" parent="UIManager" unique_id=1620516718]
+offset_left = 23.0
+offset_right = 63.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.21230483, 0.21230483, 0.21230483, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "0"
+
+[node name="PauseMenu" type="ColorRect" parent="UIManager" unique_id=2135009717]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -80.0
+offset_right = 60.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.36078432, 0.36078432, 0.6039216, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UIManager/PauseMenu" unique_id=693157049]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 120.0
+offset_bottom = 155.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIManager/PauseMenu/VBoxContainer" unique_id=2075161744]
+layout_mode = 2
+alignment = 1
+
+[node name="Resumebtn" type="Button" parent="UIManager/PauseMenu/VBoxContainer/HBoxContainer" unique_id=408381352]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+text = "RESUME"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UIManager/PauseMenu/VBoxContainer" unique_id=622867414]
+layout_mode = 2
+alignment = 1
+
+[node name="Restartbtn" type="Button" parent="UIManager/PauseMenu/VBoxContainer/HBoxContainer2" unique_id=348643899]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+text = "RESTART"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="UIManager/PauseMenu/VBoxContainer" unique_id=1461050336]
+layout_mode = 2
+alignment = 1
+
+[node name="Mapbtn" type="Button" parent="UIManager/PauseMenu/VBoxContainer/HBoxContainer3" unique_id=931841007]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+text = "WORLD MAP"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="UIManager/PauseMenu/VBoxContainer" unique_id=2080751481]
+layout_mode = 2
+alignment = 1
+
+[node name="Quitbtn" type="Button" parent="UIManager/PauseMenu/VBoxContainer/HBoxContainer4" unique_id=2055141488]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+text = "QUIT
+"
+
+[node name="WinScreen" type="ColorRect" parent="UIManager" unique_id=965826104]
+visible = false
+custom_minimum_size = Vector2(220, 140)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -80.0
+offset_right = 100.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.36078432, 0.36078432, 0.6039216, 1)
+
+[node name="Label" type="Label" parent="UIManager/WinScreen" unique_id=1457409741]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_right = 28.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "SCORE:"
+
+[node name="Restartbtn" type="Button" parent="UIManager/WinScreen" unique_id=1598814020]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 75.0
+grow_vertical = 0
+text = "RESTART"
+
+[node name="FinishLevelbtn" type="Button" parent="UIManager/WinScreen" unique_id=243112609]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "RESUME"
+
+[node name="Sky" type="Node" parent="." unique_id=688919516]
+
+[node name="TextureRect" type="TextureRect" parent="Sky" unique_id=656587205]
+z_index = -5
+offset_right = 32.0
+offset_bottom = 32.0
+scale = Vector2(60, 20)
+texture = ExtResource("4_557vl")
+
+[node name="TextureRect3" type="TextureRect" parent="Sky" unique_id=1799207844]
+z_index = -5
+offset_left = 1917.0002
+offset_right = 1949.0002
+offset_bottom = 32.0
+scale = Vector2(60, 20)
+texture = ExtResource("4_557vl")
+
+[node name="WaterBodies" type="Node" parent="." unique_id=19016379]
+
+[node name="TextureRect2" type="TextureRect" parent="WaterBodies" unique_id=2107494300]
+z_index = -3
+offset_top = 632.0
+offset_right = 32.0
+offset_bottom = 664.0
+scale = Vector2(60, 20)
+texture = ExtResource("5_tjj3e")
+
+[node name="TextureRect4" type="TextureRect" parent="WaterBodies" unique_id=795570274]
+z_index = -3
+offset_left = 1913.0002
+offset_top = 634.0
+offset_right = 1945.0002
+offset_bottom = 666.0
+scale = Vector2(60, 20)
+texture = ExtResource("5_tjj3e")
+
+[node name="TileMap" type="Node2D" parent="." unique_id=897946606]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="TileMap" unique_id=1491555849]
+z_index = 5
+position = Vector2(163, 0)
+tile_map_data = PackedByteArray("AABtACYAAAAAAAAAAABtACcAAAAAAAEAAABtACgAAAAAAAIAAABuACYAAAABAAAAAABuACcAAAABAAEAAABuACgAAAABAAIAAABvACYAAAACAAAAAABvACcAAAACAAEAAABvACgAAAACAAIAAABwACYAAAACAAAAAABwACcAAAACAAEAAABwACgAAAACAAIAAABxACYAAAADAAAAAABxACcAAAADAAEAAABxACgAAAADAAIAAAByACYAAAACAAAAAAByACcAAAACAAEAAAByACgAAAACAAIAAABzACYAAAADAAAAAABzACcAAAADAAEAAABzACgAAAADAAIAAAB0ACYAAAACAAAAAAB0ACcAAAACAAEAAAB0ACgAAAACAAIAAAB1ACYAAAADAAAAAAB1ACcAAAADAAEAAAB1ACgAAAADAAIAAAB2ACYAAAACAAAAAAB2ACcAAAACAAEAAAB2ACgAAAACAAIAAAB3ACYAAAADAAAAAAB3ACcAAAADAAEAAAB3ACgAAAADAAIAAAB4ACUAAAAAAAAAAAB4ACYAAAACAAAAAAB4ACcAAAACAAEAAAB4ACgAAAACAAIAAAB5ACMAAAAIAAgAAAB5ACQAAAAIAAIAAAB5ACUAAAANAAAAAAB5ACYAAAADAAAAAAB5ACcAAAADAAEAAAB5ACgAAAADAAIAAAB6ACUAAAAOAAAAAAB6ACYAAAACAAAAAAB6ACcAAAACAAEAAAB6ACgAAAACAAIAAABtACkAAAAAAAUAAABuACkAAAABAAUAAABvACkAAAACAAUAAABwACkAAAADAAUAAABxACkAAAAEAAUAAAByACkAAAABAAUAAABzACkAAAACAAUAAAB0ACkAAAADAAUAAAB1ACkAAAABAAUAAAB2ACkAAAACAAUAAAB3ACkAAAADAAUAAAB4ACkAAAABAAUAAAB5ACkAAAACAAUAAAB6ACMAAAAJAAgAAAB6ACQAAAAMAAEAAAB6ACkAAAADAAUAAAB7ACQAAAAFAAAAAAB7ACUAAAAfAAEAAAB7ACYAAAADAAAAAAB7ACcAAAADAAEAAAB7ACgAAAADAAIAAAB7ACkAAAAEAAUAAAB8ACYAAAAFAAAAAAB8ACcAAAAFAAEAAAB8ACgAAAAFAAIAAAB8ACkAAAAFAAUAAAATABQAAAACAAMAAAATABUAAAACAAUAAAAUABQAAAADAAMAAAAUABUAAAADAAUAAAAVABQAAAAEAAMAAAAVABUAAAAEAAUAAAAWABQAAAAFAAEAAAAWABUAAAAFAAUAAAAZABIAAAAIAAUAAAAaABIAAAAJAAUAAAAdABMAAAAIAAIAAAAdABQAAAAIAAIAAAAdABUAAAAIAAMAAAAdABYAAAAIAAQAAAAdABcAAAAAAAUAAAAeABMAAAAaAAIAAAAeABQAAAAaAAIAAAAeABUAAAAaAAIAAAAeABYAAAAaAAIAAAAeABcAAAABAAUAAAAfABMAAAAaAAIAAAAfABQAAAAaAAIAAAAfABUAAAAaAAIAAAAfABYAAAAaAAIAAAAfABcAAAACAAUAAAAgABMAAAAaAAIAAAAgABQAAAAeAAEAAAAgABUAAAAaAAIAAAAgABYAAAAaAAIAAAAgABcAAAADAAUAAAAhABMAAAAaAAIAAAAhABQAAAAaAAIAAAAhABUAAAAaAAIAAAAhABYAAAAaAAIAAAAhABcAAAAEAAUAAAAiABMAAAANAAEAAAAiABQAAAAaAAIAAAAiABUAAAAaAAIAAAAiABYAAAAaAAIAAAAiABcAAAABAAUAAAAjABMAAAAOAAEAAAAjABQAAAAaAAIAAAAjABUAAAAaAAIAAAAjABYAAAAaAAIAAAAjABcAAAACAAUAAAAkABMAAAAaAAIAAAAkABQAAAAaAAIAAAAkABUAAAAaAAIAAAAkABYAAAAaAAIAAAAkABcAAAADAAUAAAAlABMAAAAaAAIAAAAlABQAAAAaAAIAAAAlABUAAAAaAAIAAAAlABYAAAAaAAIAAAAlABcAAAAEAAUAAAAmABMAAAAaAAIAAAAmABQAAAAaAAIAAAAmABUAAAAaAAIAAAAmABYAAAAaAAIAAAAmABcAAAABAAUAAAAnABMAAAAaAAIAAAAnABQAAAAaAAIAAAAnABUAAAAaAAIAAAAnABYAAAAaAAIAAAAnABcAAAACAAUAAAAoABMAAAAaAAIAAAAoABQAAAAaAAIAAAAoABUAAAAbAAEAAAAoABYAAAAaAAIAAAAoABcAAAABAAUAAAApABUAAAAaAAIAAAApABYAAAAaAAIAAAApABcAAAACAAUAAAAqABUAAAAaAAIAAAAqABYAAAAaAAIAAAAqABcAAAADAAUAAAArABYAAAAaAAIAAAArABcAAAAEAAUAAAAsABYAAAANAAAAAAAsABcAAAAEAAUAAAAtABYAAAAFAAQAAAAtABcAAAAFAAUAAABTABgAAAAAAAMAAABTABkAAAAAAAUAAABUABgAAAABAAMAAABUABkAAAABAAUAAABVABgAAAACAAMAAABVABkAAAABAAUAAABWABgAAAACAAMAAABWABkAAAABAAUAAABXABgAAAADAAMAAABXABkAAAAEAAUAAABYABgAAAAFAAMAAABYABkAAAAFAAUAAAAIABMAAAAAAAAAAAAIABQAAAAAAAEAAAAIABUAAAAAAAUAAAAJABMAAAABAAAAAAAJABQAAAABAAEAAAAJABUAAAABAAUAAAAKABMAAAACAAAAAAAKABQAAAACAAEAAAAKABUAAAACAAUAAAALABMAAAADAAAAAAALABQAAAADAAEAAAALABUAAAADAAUAAAAMABMAAAACAAAAAAAMABQAAAACAAEAAAAMABUAAAACAAUAAAANABMAAAADAAAAAAANABQAAAADAAEAAAANABUAAAADAAUAAAAOABMAAAAEAAAAAAAOABQAAAAEAAEAAAAOABUAAAAEAAUAAAAPABMAAAACAAAAAAAPABQAAAACAAEAAAAPABUAAAACAAUAAAAQABMAAAADAAAAAAAQABQAAAADAAEAAAAQABUAAAADAAUAAAARABMAAAAEAAAAAAARABQAAAAEAAEAAAARABUAAAAEAAUAAAASABMAAAASAAIAAAASABQAAAACAAIAAAASABUAAAABAAUAAAATABEAAAAAAAAAAAATABIAAAAeAAEAAAATABMAAAAeAAEAAAAUABEAAAACAAAAAAAUABIAAAADAAIAAAAUABMAAAADAAMAAAAVABEAAAAEAAAAAAAVABIAAAAEAAIAAAAVABMAAAAEAAMAAAAWABEAAAAFAAAAAAAWABIAAAAFAAEAAAAWABMAAAAFAAIAAAAZAA8AAAAIAAAAAAAZABAAAAAIAAEAAAAZABEAAAAIAAIAAAAaAA8AAAAJAAAAAAAaABAAAAAJAAEAAAAaABEAAAAJAAIAAAAdABAAAAAAAAAAAAAdABEAAAAAAAEAAAAdABIAAAAAAAIAAAAeABAAAAABAAAAAAAeABEAAAABAAEAAAAeABIAAAABAAIAAAAfABAAAAACAAAAAAAfABEAAAACAAEAAAAfABIAAAACAAIAAAAgABAAAAADAAAAAAAgABEAAAADAAEAAAAgABIAAAADAAIAAAAhABAAAAACAAAAAAAhABEAAAACAAEAAAAhABIAAAACAAIAAAAiABAAAAADAAAAAAAiABEAAAADAAEAAAAiABIAAAADAAIAAAAjABAAAAACAAAAAAAjABEAAAACAAEAAAAjABIAAAACAAIAAAAkABAAAAADAAAAAAAkABEAAAADAAEAAAAkABIAAAADAAIAAAAlABAAAAACAAAAAAAlABEAAAACAAEAAAAlABIAAAACAAIAAAAmABAAAAADAAAAAAAmABEAAAADAAEAAAAmABIAAAADAAIAAAAnABAAAAACAAAAAAAnABEAAAACAAEAAAAnABIAAAACAAIAAAAoABAAAAAJAAgAAAAoABEAAAAVAAEAAAAoABIAAAADAAIAAAApABIAAAAZAAAAAAApABMAAAAZAAIAAAApABQAAAACAAIAAAAqABIAAAADAAAAAAAqABMAAAAZAAIAAAAqABQAAAAZAAMAAAArABMAAAAZAAAAAAArABQAAAAaAAMAAAArABUAAAACAAIAAAAsABMAAAADAAAAAAAsABQAAAAZAAIAAAAsABUAAAADAAIAAAAtABMAAAAJAAAAAAAtABQAAAAJAAIAAAAtABUAAAAJAAMAAABTABUAAAAAAAAAAABTABYAAAAAAAEAAABTABcAAAAAAAIAAABUABUAAAABAAAAAABUABYAAAABAAEAAABUABcAAAABAAIAAABVABUAAAACAAAAAABVABYAAAACAAEAAABVABcAAAACAAIAAABWABUAAAACAAAAAABWABYAAAACAAEAAABWABcAAAACAAIAAABXABUAAAADAAAAAABXABYAAAADAAEAAABXABcAAAADAAIAAABYABUAAAAFAAAAAABYABYAAAAFAAEAAABYABcAAAAFAAIAAAAhAAoAAAACAAMAAAAhAAsAAAACAAUAAAAiAAoAAAACAAMAAAAiAAsAAAADAAUAAAAjAAsAAAAFAAUAAAAgAAoAAAAAAAAAAAAgAAsAAAAAAAUAAAAhAAgAAAACAAAAAAAhAAkAAAACAAEAAAAiAAgAAAADAAAAAAAiAAkAAAADAAEAAAAjAAkAAAAFAAAAAAAjAAoAAAAFAAEAAAA=")
+tile_set = ExtResource("6_qxyq8")
+
+[node name="Player" parent="." unique_id=612017843 instance=ExtResource("7_q6jrw")]
+z_index = 5
+position = Vector2(311, 270)
+speed = 180.0
+jump_velocity = -380.0
+
+[node name="Platforms" type="Node" parent="." unique_id=332301524]
+
+[node name="Platform" parent="Platforms" unique_id=1901872357 instance=ExtResource("8_x6ugg")]
+position = Vector2(959, 320)
+
+[node name="Platform2" parent="Platforms" unique_id=1761028528 instance=ExtResource("8_x6ugg")]
+position = Vector2(1075, 336)
+
+[node name="Platform3" parent="Platforms" unique_id=1088073279 instance=ExtResource("8_x6ugg")]
+position = Vector2(1179, 377)
+
+[node name="Platform4" parent="Platforms" unique_id=1515798373 instance=ExtResource("8_x6ugg")]
+position = Vector2(1293, 403)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platform4" unique_id=753872445]
+libraries/ = SubResource("AnimationLibrary_jcebb")
+autoplay = &"y_move"
+
+[node name="Spikes" type="Node" parent="." unique_id=380730703]
+
+[node name="FallingSpikes" parent="Spikes" unique_id=61414938 instance=ExtResource("9_i6xvf")]
+position = Vector2(706, 192)
+
+[node name="JumpPads" type="Node" parent="." unique_id=1724451276]
+
+[node name="Decorations" type="Node" parent="." unique_id=1977123290]
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="Decorations" unique_id=985934455]
+z_index = -3
+position = Vector2(163, -45)
+tile_map_data = PackedByteArray("AAARABUAAAAAAAAAAAAbABIAAAACAAIAAAArABUAAAACAAIAAAApABQAAAACAAUAAAA=")
+tile_set = SubResource("TileSet_57lp3")
+
+[node name="FrontPalmTreeTop01" type="Sprite2D" parent="Decorations" unique_id=1507001806]
+z_index = -3
+position = Vector2(442, 251)
+texture = ExtResource("11_uigiy")
+
+[node name="FrontPalmTreeTop02" type="Sprite2D" parent="Decorations" unique_id=1072683702]
+position = Vector2(618, 219)
+texture = ExtResource("12_trgpn")
+
+[node name="FrontPalmTreeTop03" type="Sprite2D" parent="Decorations" unique_id=990908257]
+position = Vector2(874, 268)
+texture = ExtResource("13_2dy8h")
+
+[node name="Checkpoints" type="Node" parent="." unique_id=958177783]
+
+[node name="checkPoint" parent="Checkpoints" unique_id=1638784699 instance=ExtResource("14_es41r")]
+position = Vector2(295, 254)
+
+[node name="checkPoint2" parent="Checkpoints" unique_id=396248331 instance=ExtResource("14_es41r")]
+position = Vector2(2046, 561)
+
+[connection signal="pressed" from="UIManager/PauseMenu/VBoxContainer/HBoxContainer/Resumebtn" to="UIManager" method="_on_resumebtn_pressed"]
+[connection signal="pressed" from="UIManager/PauseMenu/VBoxContainer/HBoxContainer2/Restartbtn" to="UIManager" method="_on_restartbtn_pressed"]
+[connection signal="pressed" from="UIManager/PauseMenu/VBoxContainer/HBoxContainer3/Mapbtn" to="UIManager" method="_on_mapbtn_pressed"]
+[connection signal="pressed" from="UIManager/PauseMenu/VBoxContainer/HBoxContainer4/Quitbtn" to="UIManager" method="_on_quitbtn_pressed"]
+[connection signal="pressed" from="UIManager/WinScreen/Restartbtn" to="UIManager" method="_on_restartbtn_pressed"]
+[connection signal="pressed" from="UIManager/WinScreen/FinishLevelbtn" to="UIManager" method="_on_finish_levelbtn_pressed"]

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ceft54b8vq3c7"]
+
+[ext_resource type="Script" uid="uid://b4th5tq23ha0g" path="res://Scripts/Objects/health_up.gd" id="1_6xjtj"]
+[ext_resource type="Texture2D" uid="uid://c7xpefwadkb7x" path="res://Treasure Hunters/Pirate Treasure/Sprites/Red Diamond/01.png" id="1_vo6sb"]
+[ext_resource type="Texture2D" uid="uid://cwk84ijj0y08w" path="res://Treasure Hunters/Pirate Treasure/Sprites/Red Diamond/02.png" id="2_17no4"]
+[ext_resource type="Texture2D" uid="uid://bb75qmvx8whs6" path="res://Treasure Hunters/Pirate Treasure/Sprites/Red Diamond/03.png" id="3_6xjtj"]
+[ext_resource type="Texture2D" uid="uid://ct3lmulixecqn" path="res://Treasure Hunters/Pirate Treasure/Sprites/Red Diamond/04.png" id="4_8vfqh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fshbp"]
+radius = 6.6665273
+
+[sub_resource type="Animation" id="Animation_ld1rq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_vo6sb")]
+}
+
+[sub_resource type="Animation" id="Animation_81i4e"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_vo6sb"), ExtResource("2_17no4"), ExtResource("3_6xjtj"), ExtResource("4_8vfqh")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yi5vq"]
+_data = {
+&"RESET": SubResource("Animation_ld1rq"),
+&"idle": SubResource("Animation_81i4e")
+}
+
+[node name="HealthUp" type="Node2D" unique_id=618658024]
+script = ExtResource("1_6xjtj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=56537962]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=487520627]
+position = Vector2(-0.41163254, 0)
+shape = SubResource("CircleShape2D_fshbp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1725998253]
+texture = ExtResource("1_vo6sb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=735040679]
+libraries/ = SubResource("AnimationLibrary_yi5vq")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

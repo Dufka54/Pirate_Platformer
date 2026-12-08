@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://d1p1jhtvwyudt"]
+
+[ext_resource type="Texture2D" uid="uid://bajmdgf6qy4a8" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 01.png" id="1_1f6tr"]
+[ext_resource type="Texture2D" uid="uid://c23lv7hti0p0d" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 02.png" id="2_yloh5"]
+[ext_resource type="Texture2D" uid="uid://bi7sf6l6ko3ps" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 03.png" id="3_0xo3p"]
+[ext_resource type="Texture2D" uid="uid://b0mhfku5fijgo" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 04.png" id="4_dojnc"]
+[ext_resource type="Texture2D" uid="uid://cqk55ha883s7k" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 05.png" id="5_u7da6"]
+[ext_resource type="Texture2D" uid="uid://bnlya5d5arr2g" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 01.png" id="6_rvfkf"]
+[ext_resource type="Texture2D" uid="uid://laji2qqti032" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 02.png" id="7_n7k1s"]
+[ext_resource type="Texture2D" uid="uid://bil8sfvek03pf" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 03.png" id="8_bi5wl"]
+[ext_resource type="Texture2D" uid="uid://7ceeoj4ndpo4" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 04.png" id="9_xnk88"]
+[ext_resource type="Texture2D" uid="uid://gg1o6ld6vfru" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 05.png" id="10_h62pn"]
+[ext_resource type="Texture2D" uid="uid://mka10wjvgaow" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 06.png" id="11_abq2g"]
+[ext_resource type="Texture2D" uid="uid://b3nm6j83510lv" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/03-Jump/Jump 01.png" id="12_xnk88"]
+[ext_resource type="Texture2D" uid="uid://0bxu855et4bw" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/03-Jump/Jump 02.png" id="13_h62pn"]
+[ext_resource type="Texture2D" uid="uid://b8t2q4je04m4n" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/03-Jump/Jump 03.png" id="14_abq2g"]
+
+[sub_resource type="Animation" id="Animation_rjhwk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_1f6tr")]
+}
+
+[sub_resource type="Animation" id="Animation_rvfkf"]
+resource_name = "idle"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_1f6tr"), ExtResource("2_yloh5"), ExtResource("3_0xo3p"), ExtResource("4_dojnc"), ExtResource("5_u7da6")]
+}
+
+[sub_resource type="Animation" id="Animation_n7k1s"]
+resource_name = "run"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("6_rvfkf"), ExtResource("7_n7k1s"), ExtResource("8_bi5wl"), ExtResource("9_xnk88"), ExtResource("10_h62pn"), ExtResource("11_abq2g")]
+}
+
+[sub_resource type="Animation" id="Animation_bi5wl"]
+resource_name = "select"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("12_xnk88"), ExtResource("13_h62pn"), ExtResource("14_abq2g")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xnk88"]
+_data = {
+&"RESET": SubResource("Animation_rjhwk"),
+&"idle": SubResource("Animation_rvfkf"),
+&"run": SubResource("Animation_n7k1s"),
+&"select": SubResource("Animation_bi5wl")
+}
+
+[node name="WorldMap" type="Node2D" unique_id=160587740]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1279497726]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -1905.0
+offset_top = -1721.9999
+offset_right = -1505.0
+offset_bottom = -1321.9999
+grow_vertical = 2
+scale = Vector2(10, 10)
+color = Color(0.57254905, 0.6627451, 0.80784315, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1148606714]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1343374946]
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1488347118]
+position = Vector2(-114, 0)
+texture = ExtResource("1_1f6tr")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=19089610]
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=762248729]
+libraries/ = SubResource("AnimationLibrary_xnk88")

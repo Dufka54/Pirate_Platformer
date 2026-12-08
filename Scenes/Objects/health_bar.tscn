@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b0fib6cftldeb"]
+
+[ext_resource type="Script" uid="uid://dpm70rr3sly38" path="res://Scripts/Objects/health_bar.gd" id="1_u5chs"]
+
+[node name="HealthBar" type="Control" unique_id=812417606]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u5chs")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=56756741]
+layout_mode = 0
+offset_left = -12.0
+offset_top = -2.0
+offset_right = 12.0
+offset_bottom = 2.0
+color = Color(0.7254902, 0.2509804, 0.36078432, 1)

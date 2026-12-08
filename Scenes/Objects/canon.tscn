@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://b0ln0mhh10nok"]
+
+[ext_resource type="Script" uid="uid://bi7nromlgkaf4" path="res://Scripts/Objects/canon.gd" id="1_famhf"]
+[ext_resource type="Texture2D" uid="uid://bx2staoo786og" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Idle/1.png" id="1_toe46"]
+[ext_resource type="PackedScene" uid="uid://b0fib6cftldeb" path="res://Scenes/Objects/health_bar.tscn" id="2_au0oy"]
+[ext_resource type="Texture2D" uid="uid://dkqlplolg8lae" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/1.png" id="2_famhf"]
+[ext_resource type="Texture2D" uid="uid://cgvwtrgghoij2" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/2.png" id="3_au0oy"]
+[ext_resource type="Texture2D" uid="uid://bup7ci51jmdqd" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/3.png" id="4_weqkh"]
+[ext_resource type="Texture2D" uid="uid://7xqh4mpb1yer" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/4.png" id="5_4s27m"]
+[ext_resource type="Texture2D" uid="uid://cf8v7f431nyww" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/5.png" id="6_kj2ti"]
+[ext_resource type="Texture2D" uid="uid://bnxg5deurs531" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/6.png" id="7_ghd3h"]
+[ext_resource type="Texture2D" uid="uid://c6vnxeci51rnp" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/1.png" id="8_704h6"]
+[ext_resource type="Texture2D" uid="uid://hrbre5hrwd72" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/2.png" id="9_44qam"]
+[ext_resource type="Texture2D" uid="uid://bd35tk24xo4k4" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/3.png" id="10_pneve"]
+[ext_resource type="Texture2D" uid="uid://dnu7mhrbpfbwc" path="res://Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/4.png" id="11_fny87"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00bga"]
+size = Vector2(17, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0dje8"]
+size = Vector2(32, 25)
+
+[sub_resource type="Animation" id="Animation_c4d0o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_toe46")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:shooting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_6t7ww"]
+resource_name = "fire"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.39999998, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_famhf"), ExtResource("3_au0oy"), ExtResource("4_weqkh"), ExtResource("5_4s27m"), ExtResource("6_kj2ti"), ExtResource("7_ghd3h")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fire"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_bfqwo"]
+resource_name = "hit"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("8_704h6"), ExtResource("9_44qam"), ExtResource("10_pneve"), ExtResource("11_fny87")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:shooting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ms3h3"]
+_data = {
+&"RESET": SubResource("Animation_c4d0o"),
+&"fire": SubResource("Animation_6t7ww"),
+&"hit": SubResource("Animation_bfqwo")
+}
+
+[node name="Canon" type="StaticBody2D" unique_id=1971924353]
+script = ExtResource("1_famhf")
+
+[node name="HealthBar" parent="." unique_id=812417606 instance=ExtResource("2_au0oy")]
+offset_top = -14.0
+offset_bottom = -14.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1841834277]
+texture = ExtResource("1_toe46")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1660339417]
+position = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_00bga")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1723000495]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1273786216]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_0dje8")
+
+[node name="Firepoint" type="Marker2D" parent="." unique_id=2091127961]
+position = Vector2(-13, 0)
+scale = Vector2(-1, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=20461470]
+libraries/ = SubResource("AnimationLibrary_ms3h3")

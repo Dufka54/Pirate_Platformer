@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://s30q0bxk202b"]
+
+[ext_resource type="Script" uid="uid://2yru2cm5522k" path="res://Scripts/Objects/jump_pad.gd" id="1_mhunq"]
+[ext_resource type="Texture2D" uid="uid://cvjvuo60gpipq" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Spikes/JumpPad.png" id="1_vdns8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhunq"]
+size = Vector2(12, 8)
+
+[node name="JumpPad" type="Node2D" unique_id=1179167826]
+script = ExtResource("1_mhunq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=24382866]
+texture = ExtResource("1_vdns8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1194284891]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=697030673]
+shape = SubResource("RectangleShape2D_mhunq")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

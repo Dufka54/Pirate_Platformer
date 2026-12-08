@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://0ka6dtbg4urs"]
+
+[ext_resource type="Script" uid="uid://dov4votvioktu" path="res://Scripts/Objects/check_point.gd" id="1_l88iw"]
+[ext_resource type="Texture2D" uid="uid://ur2pkdooyxp8" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 01.png" id="1_s8nc3"]
+[ext_resource type="Texture2D" uid="uid://kdonwtof0idp" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 02.png" id="2_l88iw"]
+[ext_resource type="Texture2D" uid="uid://b0xx5wrgccdrv" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 03.png" id="3_eqonw"]
+[ext_resource type="Texture2D" uid="uid://dkni078qhbtfn" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 04.png" id="4_3hqw8"]
+[ext_resource type="Texture2D" uid="uid://c8qq4s2p4dfuh" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 05.png" id="5_wetu4"]
+[ext_resource type="Texture2D" uid="uid://2xflvt0hefl4" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 06.png" id="6_5prmb"]
+[ext_resource type="Texture2D" uid="uid://bvyhs43s7x0m" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 07.png" id="7_kw5dk"]
+[ext_resource type="Texture2D" uid="uid://b31x523qotb0u" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 08.png" id="8_o8qy4"]
+[ext_resource type="Texture2D" uid="uid://dob0yt87vssh8" path="res://Treasure Hunters/Palm Tree Island/Sprites/Objects/Flag/Flag 09.png" id="9_cfjij"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_852hb"]
+size = Vector2(34, 97)
+
+[sub_resource type="Animation" id="Animation_5uvhu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_s8nc3")]
+}
+
+[sub_resource type="Animation" id="Animation_cgdr2"]
+resource_name = "activate"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_s8nc3"), ExtResource("2_l88iw"), ExtResource("3_eqonw"), ExtResource("4_3hqw8"), ExtResource("5_wetu4"), ExtResource("6_5prmb"), ExtResource("7_kw5dk"), ExtResource("8_o8qy4"), ExtResource("9_cfjij")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wpmvp"]
+_data = {
+&"RESET": SubResource("Animation_5uvhu"),
+&"activate": SubResource("Animation_cgdr2")
+}
+
+[node name="checkPoint" type="Node2D" unique_id=1638784699]
+script = ExtResource("1_l88iw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054748970]
+position = Vector2(19, 0)
+texture = ExtResource("1_s8nc3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=460657722]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1549727278]
+position = Vector2(18, 0)
+shape = SubResource("RectangleShape2D_852hb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=6086891]
+libraries/ = SubResource("AnimationLibrary_wpmvp")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://c312lkksjo313"]
+
+[ext_resource type="Script" uid="uid://lllu5mu2xs3x" path="res://Scripts/Character/player.gd" id="1_1tkam"]
+[ext_resource type="Texture2D" uid="uid://38i4xggka2ij" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/09-Idle Sword/Idle Sword 01.png" id="1_nk02t"]
+[ext_resource type="Texture2D" uid="uid://d2dmrjnsx1ket" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/09-Idle Sword/Idle Sword 02.png" id="2_l2atl"]
+[ext_resource type="Texture2D" uid="uid://rmpi4wvuuoip" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/09-Idle Sword/Idle Sword 03.png" id="3_1tkam"]
+[ext_resource type="Texture2D" uid="uid://bk4jub845emut" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/16-Attack 2/Attack 2 01.png" id="3_ep1ls"]
+[ext_resource type="Texture2D" uid="uid://di2mio1khlllv" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/12-Fall Sword/Fall Sword 01.png" id="3_rjemh"]
+[ext_resource type="Texture2D" uid="uid://dkwtdf5xts5kr" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/16-Attack 2/Attack 2 02.png" id="4_dqwfy"]
+[ext_resource type="Texture2D" uid="uid://c237cv20o3imf" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/09-Idle Sword/Idle Sword 04.png" id="4_n35ei"]
+[ext_resource type="Texture2D" uid="uid://ga7bm4mm126y" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/09-Idle Sword/Idle Sword 05.png" id="5_pk0dj"]
+[ext_resource type="Texture2D" uid="uid://dk5gan57tt6ny" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/16-Attack 2/Attack 2 03.png" id="5_rmpjo"]
+[ext_resource type="Texture2D" uid="uid://b8t0qk3v2c3jk" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/14-Hit Sword/Hit Sword 01.png" id="7_ni40p"]
+[ext_resource type="Texture2D" uid="uid://cihd68iiq861c" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/11-Jump Sword/Jump Sword 01.png" id="8_4ro3y"]
+[ext_resource type="Texture2D" uid="uid://b5wji5qhose6t" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/14-Hit Sword/Hit Sword 02.png" id="8_boayk"]
+[ext_resource type="Texture2D" uid="uid://dp2pkdwkr4rkb" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/14-Hit Sword/Hit Sword 03.png" id="9_jj7hg"]
+[ext_resource type="Texture2D" uid="uid://drscb5711hfh7" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/11-Jump Sword/Jump Sword 02.png" id="9_o84vf"]
+[ext_resource type="Texture2D" uid="uid://07jttl7t3t7j" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/14-Hit Sword/Hit Sword 04.png" id="10_05d71"]
+[ext_resource type="Texture2D" uid="uid://cvi2l87rvyuj8" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/11-Jump Sword/Jump Sword 03.png" id="10_ep1ls"]
+[ext_resource type="Texture2D" uid="uid://bqbcrc728cco2" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 01.png" id="11_dqwfy"]
+[ext_resource type="Texture2D" uid="uid://dkale66fmpj2r" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 02.png" id="12_rmpjo"]
+[ext_resource type="Texture2D" uid="uid://dh6f0rwedhf4v" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 03.png" id="13_bbho0"]
+[ext_resource type="Texture2D" uid="uid://b06ta80t2mq8g" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 04.png" id="14_ni40p"]
+[ext_resource type="Texture2D" uid="uid://h5t1hlh27mul" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 05.png" id="15_boayk"]
+[ext_resource type="Texture2D" uid="uid://b3obt8njg8v6n" path="res://Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 06.png" id="16_jj7hg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rjemh"]
+radius = 8.0
+height = 24.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_at620"]
+height = 26.0
+
+[sub_resource type="Animation" id="Animation_o3ifh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_nk02t")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:attacking")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:hit")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_bbho0"]
+resource_name = "attack"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_ep1ls"), ExtResource("4_dqwfy"), ExtResource("5_rmpjo")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:attacking")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_05d71"]
+resource_name = "fall"
+length = 0.001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_rjemh")]
+}
+
+[sub_resource type="Animation" id="Animation_qbkl2"]
+resource_name = "hit"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.36666667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_ni40p"), ExtResource("8_boayk"), ExtResource("9_jj7hg"), ExtResource("10_05d71")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:hit")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gurq1"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_nk02t"), ExtResource("2_l2atl"), ExtResource("3_1tkam"), ExtResource("4_n35ei"), ExtResource("5_pk0dj")]
+}
+
+[sub_resource type="Animation" id="Animation_ce3u0"]
+resource_name = "jump"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("8_4ro3y"), ExtResource("9_o84vf"), ExtResource("10_ep1ls")]
+}
+
+[sub_resource type="Animation" id="Animation_anhjn"]
+resource_name = "run"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("11_dqwfy"), ExtResource("12_rmpjo"), ExtResource("13_bbho0"), ExtResource("14_ni40p"), ExtResource("15_boayk"), ExtResource("16_jj7hg")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tpskw"]
+_data = {
+&"RESET": SubResource("Animation_o3ifh"),
+&"attack": SubResource("Animation_bbho0"),
+&"fall": SubResource("Animation_05d71"),
+&"hit": SubResource("Animation_qbkl2"),
+&"idle": SubResource("Animation_gurq1"),
+&"jump": SubResource("Animation_ce3u0"),
+&"run": SubResource("Animation_anhjn")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ep1ls"]
+radius = 8.0
+
+[node name="Player" type="CharacterBody2D" unique_id=612017843]
+collision_layer = 2
+script = ExtResource("1_1tkam")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1571930841]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1639659418]
+position = Vector2(0, -7)
+shape = SubResource("CapsuleShape2D_rjemh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1232407629]
+position = Vector2(0, -4)
+texture = ExtResource("1_nk02t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558452418]
+position = Vector2(0, -5)
+shape = SubResource("CapsuleShape2D_at620")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=121769371]
+libraries/ = SubResource("AnimationLibrary_tpskw")
+
+[node name="CameraComponent" type="Camera2D" parent="." unique_id=811428950]
+zoom = Vector2(1.6, 1.6)
+limit_bottom = 1000
+
+[node name="attackArea" type="Area2D" parent="." unique_id=129899126]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attackArea" unique_id=124835870]
+position = Vector2(19, 1)
+shape = SubResource("CircleShape2D_ep1ls")

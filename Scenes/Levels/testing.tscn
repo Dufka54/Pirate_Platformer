@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bsdj5v5akr5t2"]
+
+[ext_resource type="Texture2D" uid="uid://dlpn0l4ey3m6s" path="res://Treasure Hunters/Palm Tree Island/Sprites/Background/BG Image.png" id="1_o4lcg"]
+[ext_resource type="PackedScene" uid="uid://bgwd4vyqu0g6a" path="res://Scenes/Objects/Platform.tscn" id="1_q3m63"]
+[ext_resource type="PackedScene" uid="uid://bpjcdmkcnt5ix" path="res://Scenes/Character/sabertooth.tscn" id="2_s40rm"]
+[ext_resource type="PackedScene" uid="uid://c312lkksjo313" path="res://Scenes/Character/Player.tscn" id="3_j3jth"]
+[ext_resource type="PackedScene" uid="uid://ducrhqwwby2bb" path="res://Scenes/Objects/wood_platform_l.tscn" id="4_8nj2w"]
+[ext_resource type="PackedScene" uid="uid://bnl0iaddiwmn5" path="res://Scenes/Objects/falling_spikes.tscn" id="5_l5foe"]
+[ext_resource type="PackedScene" uid="uid://b0ln0mhh10nok" path="res://Scenes/Objects/canon.tscn" id="6_l5foe"]
+[ext_resource type="Texture2D" uid="uid://0nlj0rhoslrm" path="res://Treasure Hunters/Palm Tree Island/Sprites/Back Palm Trees/Back Palm Tree Regular 01.png" id="8_8vwe6"]
+[ext_resource type="Texture2D" uid="uid://b4hx4ien3bh4r" path="res://Treasure Hunters/Palm Tree Island/Sprites/Back Palm Trees/Back Palm Tree Left 03.png" id="9_8vwe6"]
+[ext_resource type="PackedScene" uid="uid://h7fvdevt3qsk" path="res://Scenes/Objects/coin.tscn" id="10_gejai"]
+
+[node name="Testing" type="Node2D" unique_id=839677584]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1557209410]
+z_index = -6
+offset_top = -261.0
+offset_right = 600.0
+offset_bottom = 189.0
+texture = ExtResource("1_o4lcg")
+
+[node name="Platform" parent="." unique_id=1901872357 instance=ExtResource("1_q3m63")]
+
+[node name="Platform2" parent="." unique_id=2043427058 instance=ExtResource("1_q3m63")]
+position = Vector2(88, 0)
+
+[node name="Platform3" parent="." unique_id=413430230 instance=ExtResource("1_q3m63")]
+position = Vector2(176, 0)
+
+[node name="Platform4" parent="." unique_id=512652977 instance=ExtResource("1_q3m63")]
+position = Vector2(371, 22)
+
+[node name="sabertooth" parent="." unique_id=2040898796 instance=ExtResource("2_s40rm")]
+position = Vector2(197, -30)
+
+[node name="Player" parent="." unique_id=612017843 instance=ExtResource("3_j3jth")]
+position = Vector2(100, -25)
+
+[node name="woodPlatform" parent="." unique_id=531727406 instance=ExtResource("4_8nj2w")]
+visible = false
+position = Vector2(175, -117)
+
+[node name="FallingSpikes" parent="." unique_id=61414938 instance=ExtResource("5_l5foe")]
+visible = false
+position = Vector2(166, -113)
+
+[node name="Canon" parent="." unique_id=1971924353 instance=ExtResource("6_l5foe")]
+visible = false
+position = Vector2(396, -5)
+
+[node name="BackPalmTreeRegular01" type="Sprite2D" parent="." unique_id=1469615707]
+z_index = -1
+position = Vector2(88, -48)
+texture = ExtResource("8_8vwe6")
+
+[node name="BackPalmTreeLeft03" type="Sprite2D" parent="." unique_id=486182927]
+z_index = -1
+position = Vector2(435, -4)
+texture = ExtResource("9_8vwe6")
+
+[node name="Coin" parent="." unique_id=2020761013 instance=ExtResource("10_gejai")]
+position = Vector2(346, -18)
